@@ -1,0 +1,14 @@
+# Binaries
+*.exe
+*.out
+*.test
+
+# Database
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go build
+bin/

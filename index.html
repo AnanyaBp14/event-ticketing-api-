@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Booking</title>
+</head>
+<body>
+
+<h2>Create Event</h2>
+<input id="title" placeholder="Title" />
+<input id="capacity" placeholder="Capacity" type="number" />
+<button onclick="createEvent()">Create</button>
+
+<h2>Register</h2>
+<input id="eventId" placeholder="Event ID" />
+<input id="userId" placeholder="User ID" />
+<button onclick="register()">Register</button>
+
+<script>
+async function createEvent() {
+    const res = await fetch("http://localhost:8080/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            title: document.getElementById("title").value,
+            description: "Test Event",
+            totalCapacity: parseInt(document.getElementById("capacity").value)
+        })
+    });
+    alert(await res.text());
+}
+
+async function register() {
+    const eventId = document.getElementById("eventId").value;
+    const userId = document.getElementById("userId").value;
+
+    const res = await fetch(`http://localhost:8080/events/${eventId}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userID: parseInt(userId) })
+    });
+
+    alert(await res.text());
+}
+</script>
+
+</body>
+</html>
